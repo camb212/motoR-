@@ -20,7 +20,7 @@ export class DashboardController {
             leadsPorEstado: leads.reduce((acumulador, lead) => {
                 acumulador[lead.estado] = (acumulador[lead.estado] || 0) + 1;
                 return acumulador;
-            }, {} as Record<string, number>),  // ✅ Agregar <string, number>
+            }, {} as Record<string, number>),
             valorInventario: motocicletas.reduce((total, moto) => {
                 return total + (moto.precio * moto.stock);
             }, 0),

@@ -5,17 +5,16 @@ import { AuthService } from './auth.service';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-constructor(private authService: AuthService) {
-super({
-jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-ignoreExpiration: false,
-secretOrKey: process.env.JWT_SECRET || 'secretKey',
-});
-}
+    constructor(private authService: AuthService) {
+        super({
+            jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+            ignoreExpiration: false,
+            secretOrKey: process.env.JWT_SECRET || 'secretKey',
+        });
+    }
 
-async validate(payload: any) {
-// Buscar usuario en PostgreSQL con TypeORM
-const usuario = await this.authService.validarUsuario(payload.email);
+    async validate(payload: any) {
+        const usuario = await this.authService.validarUsuario(payload.email);
 
-}
+    }
 }

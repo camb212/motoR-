@@ -15,8 +15,7 @@ import { Usuario } from './entity/usuario.entity';
       secret: process.env.JWT_SECRET || 'secretKey',
       signOptions: { expiresIn: '8h' },
     }),
-    
-    // IMPORTANTE: TypeORM reemplaza a Mongoose
+
     TypeOrmModule.forFeature([Usuario]),
   ],
 
@@ -24,4 +23,4 @@ import { Usuario } from './entity/usuario.entity';
   controllers: [AuthController],
   exports: [AuthService],
 })
-export class AuthModule {}
+export class AuthModule { }

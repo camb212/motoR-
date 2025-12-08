@@ -14,11 +14,8 @@ export class AuthService {
     @InjectRepository(Usuario)
     private readonly usuarioRepository: Repository<Usuario>,
     private readonly jwtService: JwtService,
-  ) {}
+  ) { }
 
-  //----------------------------------------------------------
-  // REGISTRAR USUARIO
-  //----------------------------------------------------------
   async registrar(dto: RegistrarUsuarioDto) {
     const usuarioExistente = await this.usuarioRepository.findOne({
       where: { email: dto.email },
@@ -41,9 +38,6 @@ export class AuthService {
     return resultado;
   }
 
-  //----------------------------------------------------------
-  // INICIAR SESIÓN
-  //----------------------------------------------------------
   async iniciarSesion(dto: IniciarSesionDto) {
     const usuario = await this.usuarioRepository.findOne({
       where: { email: dto.email },
@@ -79,9 +73,6 @@ export class AuthService {
     };
   }
 
-  //----------------------------------------------------------
-  // VALIDAR USUARIO (USADO POR JWT STRATEGY)
-  //----------------------------------------------------------
   async validarUsuario(email: string): Promise<any> {
     const usuario = await this.usuarioRepository.findOne({
       where: { email },
